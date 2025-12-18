@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sidh - The Amazing Spider-Man Universe  </title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Custom Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        /* Hide scrollbar for cleaner look if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 text-slate-900">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 bg-transparent">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="switchTab('home')">
+                <div class="bg-red-600 text-white p-2 rounded-lg font-bold text-2xl tracking-tighter shadow-md transform -skew-x-12 border-2 border-white">
+                    SPIDER
+                </div>
+                <span id="logo-text" class="text-2xl font-black tracking-tighter uppercase text-white drop-shadow-md transition-colors duration-300">
+                    MAN
+                </span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-1">
+                <button onclick="switchTab('home')" class="nav-btn px-5 py-2 rounded-full font-bold text-sm uppercase tracking-wider transition-all duration-300 bg-red-600 text-white shadow-lg scale-105" data-tab="home">Home</button>
+                <button onclick="switchTab('comics')" class="nav-btn px-5 py-2 rounded-full font-bold text-sm uppercase tracking-wider transition-all duration-300 text-white/90 hover:bg-white/20" data-tab="comics">Comics</button>
+                <button onclick="switchTab('movies')" class="nav-btn px-5 py-2 rounded-full font-bold text-sm uppercase tracking-wider transition-all duration-300 text-white/90 hover:bg-white/20" data-tab="movies">Movies</button>
+                <button onclick="switchTab('series')" class="nav-btn px-5 py-2 rounded-full font-bold text-sm uppercase tracking-wider transition-all duration-300 text-white/90 hover:bg-white/20" data-tab="series">Series</button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-red-600 z-50 p-2 bg-white rounded-md shadow-sm">
+                <i data-lucide="menu" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="absolute top-full left-0 w-full bg-white border-t border-gray-100 shadow-xl hidden flex-col p-4 gap-2">
+            <button onclick="switchTab('home'); toggleMobileMenu()" class="w-full text-left p-4 rounded-xl font-bold text-lg uppercase bg-red-50 text-red-600 border-l-4 border-red-600 mobile-btn" data-tab="home">Home</button>
+            <button onclick="switchTab('comics'); toggleMobileMenu()" class="w-full text-left p-4 rounded-xl font-bold text-lg uppercase text-slate-600 hover:bg-gray-50 mobile-btn" data-tab="comics">Comics</button>
+            <button onclick="switchTab('movies'); toggleMobileMenu()" class="w-full text-left p-4 rounded-xl font-bold text-lg uppercase text-slate-600 hover:bg-gray-50 mobile-btn" data-tab="movies">Movies</button>
+            <button onclick="switchTab('series'); toggleMobileMenu()" class="w-full text-left p-4 rounded-xl font-bold text-lg uppercase text-slate-600 hover:bg-gray-50 mobile-btn" data-tab="series">Series</button>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section (Home Only) -->
+    <header id="hero-section" class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1635805737707-575885ab0820?q=80&w=2070&auto=format&fit=crop" alt="Background" class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-red-900/60 mix-blend-multiply"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-black/50"></div>
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 30px 30px;"></div>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10 text-center text-white mt-16 animate-in">
+            <span class="inline-block py-1 px-3 rounded-full bg-red-600/80 backdrop-blur-md border border-red-400 text-xs font-bold tracking-widest uppercase mb-4 animate-bounce">
+                Friendly Neighborhood Hero
+            </span>
+            <h1 class="text-6xl md:text-8xl font-black mb-6 tracking-tight leading-none drop-shadow-2xl">
+                THE AMAZING <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-yellow-500 filter drop-shadow-lg">
+                    SPIDER-MAN
+                </span>
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-200 max-w-2xl mx-auto mb-10 leading-relaxed drop-shadow-md">
+                "With great power, comes great responsibility." <br/>
+                Dive into the multiverse of Peter Parker.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <button onclick="switchTab('movies')" class="px-8 py-4 bg-red-600 hover:bg-red-700 text-white rounded-full font-bold text-lg shadow-lg shadow-red-600/30 transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                    <i data-lucide="film" class="w-5 h-5"></i> Watch Movies
+                </button>
+                <button onclick="switchTab('comics')" class="px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border-2 border-white/30 rounded-full font-bold text-lg transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                    <i data-lucide="book-open" class="w-5 h-5"></i> Read Comics
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-16">
+        
+        <!-- HOME CONTENT -->
+        <div id="home-content" class="content-section">
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-24">
+                <div class="order-2 md:order-1 space-y-6 animate-in">
+                    <h2 class="text-4xl font-black text-slate-900 border-l-8 border-red-600 pl-6">
+                        Who is <span class="text-red-600">Spider-Man?</span>
+                    </h2>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Spider-Man is one of the most beloved superheroes in the world. Created by Stan Lee and Steve Ditko, Peter Parker was just an ordinary high school student from Queens, New York, until a bite from a radioactive spider changed his life forever.
+                    </p>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Suddenly gifted with incredible speed, strength, and the ability to cling to walls, he chose to use his powers to help others. Unlike many other heroes, Parker had to deal with everyday struggles like homework, paying rent, and relationship drama, all while battling a rogue's gallery of terrifying villains.
+                    </p>
+                    <div class="flex gap-4 pt-4">
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 w-1/2">
+                            <h4 class="font-bold text-blue-900 mb-1">First Appearance</h4>
+                            <p class="text-blue-700 text-sm">Amazing Fantasy #15 (Aug. 1962)</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-xl border border-red-100 w-1/2">
+                            <h4 class="font-bold text-red-900 mb-1">Creators</h4>
+                            <p class="text-red-700 text-sm">Stan Lee & Steve Ditko</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 relative animate-in">
+                    <div class="absolute inset-0 bg-red-600 rounded-3xl transform rotate-3 opacity-20"></div>
+                    <img 
+                        src="data:image/jpeg;base64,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" 
+                        alt="Spiderman Portrait" 
+                        class="relative rounded-3xl shadow-2xl w-full h-auto object-cover transform -rotate-2 hover:rotate-0 transition-transform duration-500"
+                    />
+                    <div class="absolute -bottom-6 -right-6 bg-white p-4 rounded-xl shadow-xl z-20 border-l-4 border-blue-600 max-w-xs hidden md:block">
+                        <p class="text-sm font-semibold italic text-slate-700">"The friendly neighborhood Spider-Man"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOVIES CONTENT -->
+        <div id="movies-content" class="content-section hidden pt-24 min-h-screen">
+            <div class="text-center mb-12 animate-in">
+                <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-4 uppercase">Blockbuster <span class="text-blue-600">Movies</span></h2>
+                <p class="text-xl text-slate-500 max-w-2xl mx-auto">From Tobey Maguire to Tom Holland, witness the cinematic evolution of the Wall-Crawler.</p>
+            </div>
+            <div id="movies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-in">
+                <!-- Javascript will inject cards here -->
+            </div>
+        </div>
+
+        <!-- COMICS CONTENT -->
+        <div id="comics-content" class="content-section hidden pt-24 min-h-screen">
+            <div class="text-center mb-12 animate-in">
+                <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-4 uppercase">Legendary <span class="text-red-600">Comics</span></h2>
+                <p class="text-xl text-slate-500 max-w-2xl mx-auto">Explore the pages that started it all. From the Silver Age classics to modern masterpieces.</p>
+            </div>
+            <div id="comics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 animate-in">
+                <!-- Javascript will inject cards here -->
+            </div>
+        </div>
+
+        <!-- SERIES CONTENT -->
+        <div id="series-content" class="content-section hidden pt-24 min-h-screen">
+            <div class="text-center mb-12 animate-in">
+                <h2 class="text-4xl md:text-5xl font-black text-slate-900 mb-4 uppercase">Animated <span class="text-yellow-500">Series</span></h2>
+                <p class="text-xl text-slate-500 max-w-2xl mx-auto">Saturday morning cartoons and beyond. The best animated adventures of the web-head.</p>
+            </div>
+            <div id="series-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8 animate-in">
+                <!-- Javascript will inject cards here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12 border-t-4 border-red-600">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="bg-red-600 text-white p-1 rounded font-bold text-lg transform -skew-x-12 border border-white">SPIDER</div>
+                        <span class="text-xl font-black tracking-tighter uppercase">MAN</span>
+                    </div>
+                    <p class="text-slate-400 text-sm max-w-xs leading-relaxed">
+                        This is a fan-made tribute website. Spider-Man and all related characters are property of Marvel & Sony Pictures.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-red-500">Explore</h4>
+                    <ul class="space-y-2 text-slate-300">
+                        <li class="hover:text-white cursor-pointer transition-colors" onclick="switchTab('movies')">Movies</li>
+                        <li class="hover:text-white cursor-pointer transition-colors" onclick="switchTab('comics')">Comics</li>
+                        <li class="hover:text-white cursor-pointer transition-colors" onclick="switchTab('series')">TV Series</li>
+                        <li class="hover:text-white cursor-pointer transition-colors">Games</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-blue-500">Connect</h4>
+                    <div class="flex gap-4">
+                        <div class="p-2 bg-slate-800 rounded-full hover:bg-blue-600 transition-colors cursor-pointer">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </div>
+                        <div class="p-2 bg-slate-800 rounded-full hover:bg-sky-500 transition-colors cursor-pointer">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </div>
+                        <div class="p-2 bg-slate-800 rounded-full hover:bg-pink-600 transition-colors cursor-pointer">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-500 text-sm">
+                &copy; 2024 Spider-Man Fan Universe. Designed with Tailwind CSS.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Data ---
+        const movies = [
+            { id: 1, title: "Spider-Man: No Way Home", year: "2021", director: "Jon Watts", rating: "8.2/10", image: "https://upload.wikimedia.org/wikipedia/en/0/00/Spider-Man_No_Way_Home_poster.jpg", desc: "With Spider-Man's identity now revealed, Peter asks Doctor Strange for help. When a spell goes wrong, dangerous foes from other worlds start to appear." },
+            { id: 2, title: "Spider-Man: Into the Spider-Verse", year: "2018", director: "Peter Ramsey", rating: "8.4/10", image: "https://upload.wikimedia.org/wikipedia/en/f/fa/Spider-Man_Into_the_Spider-Verse_poster.png", desc: "Teen Miles Morales becomes the Spider-Man of his universe, and must join with five spider-powered individuals from other dimensions to stop a threat for all realities." },
+            { id: 3, title: "Spider-Man 2", year: "2004", director: "Sam Raimi", rating: "7.5/10", image: "https://upload.wikimedia.org/wikipedia/en/0/02/Spider-Man_2_Poster.jpg", desc: "Peter Parker is beset with troubles in his failing personal life as he battles a brilliant scientist named Doctor Otto Octavius." },
+            { id: 4, title: "The Amazing Spider-Man", year: "2012", director: "Marc Webb", rating: "6.9/10", image: "https://upload.wikimedia.org/wikipedia/en/2/21/Web_of_Spider-Man_Vol_1_129-1.png", desc: "After Peter Parker is bitten by a genetically altered spider, he gains newfound, spider-like powers and ventures out to save the city from the machinations of a mysterious reptilian foe." },
+            { id: 5, title: "Spider-Man: Homecoming", year: "2017", director: "Jon Watts", rating: "7.4/10", image: "https://upload.wikimedia.org/wikipedia/en/f/f9/Spider-Man_Homecoming_poster.jpg", desc: "Peter Parker balances his life as an ordinary high school student in Queens with his superhero alter-ego Spider-Man, and finds himself on the trail of a new menace prowling the skies of New York City." },
+            { id: 6, title: "Spider-Man", year: "2002", director: "Sam Raimi", rating: "7.4/10", image: "https://upload.wikimedia.org/wikipedia/en/f/f3/Spider-Man2002Poster.jpg", desc: "When bitten by a genetically modified spider, a nerdy, shy, and awkward high school student gains spider-like abilities that he eventually must use to fight evil as a superhero after tragedy befalls his family." }
+        ];
+
+        const comics = [
+            { id: 1, title: "Amazing Fantasy #15", year: "1962", writer: "Stan Lee", image: "https://upload.wikimedia.org/wikipedia/en/2/23/Amazing_Fantasy_15.jpg", desc: "The very first appearance of Spider-Man! Meet Peter Parker, Aunt May, and Uncle Ben in this legendary origin story." },
+            { id: 2, title: "The Night Gwen Stacy Died", year: "1973", writer: "Gerry Conway", image: "https://upload.wikimedia.org/wikipedia/en/7/74/The_Amazing_Spider-Man_121.jpg", desc: "A turning point in comic history. The Green Goblin abducts Gwen Stacy, leading to a tragic battle atop the George Washington Bridge." },
+            { id: 3, title: "Kraven's Last Hunt", year: "1987", writer: "J.M. DeMatteis", image: "https://upload.wikimedia.org/wikipedia/en/6/6f/Kravens_Last_Hunt.jpg", desc: "Kraven the Hunter hunts down Spider-Man, defeats him, and buries him alive, taking his place to prove he is superior." },
+            { id: 4, title: "Spider-Man No More!", year: "1967", writer: "Stan Lee", image: "https://upload.wikimedia.org/wikipedia/en/3/35/Amazing_Spider-Man_50.jpg", desc: "Peter Parker gets fed up with the lack of gratitude and the stress of being a hero, famously throwing his suit in the trash." }
+        ];
+
+        const series = [
+            { id: 1, title: "Spider-Man: The Animated Series", year: "1994-1998", network: "Fox Kids", image: "https://upload.wikimedia.org/wikipedia/en/b/b3/Spider-Man_TV_%281994%29_Series_Logo.jpg", desc: "The definitive 90s cartoon featuring an extensive rogues gallery, complex storylines, and crossover events." },
+            { id: 2, title: "The Spectacular Spider-Man", year: "2008-2009", network: "CW / Disney XD", image: "https://upload.wikimedia.org/wikipedia/en/2/21/The_Spectacular_Spider-Man_animated_series.jpg", desc: "Widely considered the best adaptation of the high-school era Peter Parker, balancing teen drama with kinetic action." },
+            { id: 3, title: "Ultimate Spider-Man", year: "2012-2017", network: "Disney XD", image: "https://upload.wikimedia.org/wikipedia/en/5/52/Ultimate_Spider-Man_TV_Series_Logo.png", desc: "A younger Peter Parker breaks the fourth wall and trains with SHIELD to become the Ultimate Spider-Man." }
+        ];
+
+        // --- Render Functions ---
+        function createCard(item, type) {
+            const creator = item.director || item.writer || item.network;
+            let iconType = 'film';
+            if (type === 'comic') iconType = 'book-open';
+            if (type === 'series') iconType = 'tv';
+
+            return `
+            <div class="group relative bg-white rounded-xl overflow-hidden shadow-lg transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl border-b-4 border-red-600">
+                <div class="h-96 overflow-hidden relative bg-gray-900">
+                    <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-90 group-hover:opacity-100" onerror="this.src='https://placehold.co/400x600/1a1a1a/e23636?text=No+Image'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <h3 class="text-xl font-bold text-white mb-1 leading-tight">${item.title}</h3>
+                        <div class="flex items-center text-sm text-gray-300 gap-2">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                            <span>${item.year}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center justify-between mb-3 text-sm text-gray-600">
+                        <div class="flex items-center gap-1">
+                            <i data-lucide="${iconType}" class="w-3.5 h-3.5 text-red-500"></i>
+                            <span class="font-semibold text-gray-700">${creator}</span>
+                        </div>
+                        ${item.rating ? `
+                        <div class="flex items-center gap-1 text-yellow-500 font-bold bg-yellow-100 px-2 py-1 rounded-md">
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                            ${item.rating}
+                        </div>` : ''}
+                    </div>
+                    <p class="text-gray-600 text-sm line-clamp-3 leading-relaxed">${item.desc}</p>
+                    <button class="mt-4 w-full py-2 bg-slate-100 text-slate-800 font-bold rounded-lg hover:bg-red-600 hover:text-white transition-colors duration-300 flex items-center justify-center gap-2 group hover:bg-red-600 group-hover:text-white">
+                        Details <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>`;
+        }
+
+        function renderAllContent() {
+            document.getElementById('movies-grid').innerHTML = movies.map(m => createCard(m, 'movie')).join('');
+            document.getElementById('comics-grid').innerHTML = comics.map(c => createCard(c, 'comic')).join('');
+            document.getElementById('series-grid').innerHTML = series.map(s => createCard(s, 'series')).join('');
+            lucide.createIcons();
+        }
+
+        // --- Interaction Functions ---
+        function switchTab(tabId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(sec => sec.classList.add('hidden'));
+
+            // Show selected section
+            const contentId = tabId === 'home' ? 'home-content' : tabId + '-content';
+            document.getElementById(contentId).classList.remove('hidden');
+
+            // Handle Hero Visibility
+            const hero = document.getElementById('hero-section');
+            if (tabId === 'home') {
+                hero.classList.remove('hidden');
+                hero.style.display = 'flex';
+            } else {
+                hero.classList.add('hidden');
+                hero.style.display = 'none';
+            }
+
+            // Update Desktop Nav Styles
+            const desktopBtns = document.querySelectorAll('.nav-btn');
+            desktopBtns.forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = "nav-btn px-5 py-2 rounded-full font-bold text-sm uppercase tracking-wider transition-all duration-300 bg-red-600 text-white shadow-lg scale-105";
+                } else {
+                    const isScrolled = window.scrollY > 20;
+                    btn.className = `nav-btn px-5 py-2 rounded-full font-bold text-sm uppercase tracking-wider transition-all duration-300 ${isScrolled ? 'text-slate-600 hover:bg-gray-100' : 'text-white/90 hover:bg-white/20'}`;
+                }
+            });
+
+            // Update Mobile Nav Styles
+            const mobileBtns = document.querySelectorAll('.mobile-btn');
+            mobileBtns.forEach(btn => {
+                if(btn.dataset.tab === tabId) {
+                    btn.className = "w-full text-left p-4 rounded-xl font-bold text-lg uppercase bg-red-50 text-red-600 border-l-4 border-red-600 mobile-btn";
+                } else {
+                    btn.className = "w-full text-left p-4 rounded-xl font-bold text-lg uppercase text-slate-600 hover:bg-gray-50 mobile-btn";
+                }
+            });
+            
+            // Scroll to top for better UX
+            if(tabId !== 'home') {
+                 window.scrollTo({top: 0, behavior: 'smooth'});
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        // --- Event Listeners ---
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const logoText = document.getElementById('logo-text');
+            const desktopBtns = document.querySelectorAll('.nav-btn');
+            const activeTab = document.querySelector('.nav-btn.bg-red-600').dataset.tab; // Get current active tab
+
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-white/95', 'backdrop-blur-sm', 'shadow-md', 'py-2');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                logoText.classList.remove('text-white');
+                logoText.classList.add('text-slate-800');
+                
+                // Update inactive buttons for scrolled state (dark text)
+                desktopBtns.forEach(btn => {
+                    if (btn.dataset.tab !== activeTab) {
+                        btn.className = `nav-btn px-5 py-2 rounded-full font-bold text-sm uppercase tracking-wider transition-all duration-300 text-slate-600 hover:bg-gray-100`;
+                    }
+                });
+
+            } else {
+                navbar.classList.remove('bg-white/95', 'backdrop-blur-sm', 'shadow-md', 'py-2');
+                navbar.classList.add('bg-transparent', 'py-4');
+                logoText.classList.add('text-white');
+                logoText.classList.remove('text-slate-800');
+
+                // Update inactive buttons for transparent state (white text)
+                desktopBtns.forEach(btn => {
+                    if (btn.dataset.tab !== activeTab) {
+                        btn.className = `nav-btn px-5 py-2 rounded-full font-bold text-sm uppercase tracking-wider transition-all duration-300 text-white/90 hover:bg-white/20`;
+                    }
+                });
+            }
+        });
+
+        // Initialize
+        renderAllContent();
+    </script>
+</body>
+</html>
